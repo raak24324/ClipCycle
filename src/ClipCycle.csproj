@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Version>3.4.4</Version>
+    <Company>Veloid</Company>
+    <Authors>Veloid</Authors>
+    <Product>ClipCycle</Product>
+    <Description>Lightweight Windows clipboard history manager.</Description>
+    <Copyright>Copyright (c) 2026 Veloid (@raak24324)</Copyright>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>..\resources\app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\resources\ClipCycle.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="..\resources\ClipCycle.ico">
+      <LogicalName>ClipCycle.ClipCycle.ico</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

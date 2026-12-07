@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="72%">
+      <stop offset="0" stop-color="#061b4c"/>
+      <stop offset="1" stop-color="#00102f"/>
+    </radialGradient>
+    <linearGradient id="arrows" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0878f9"/>
+      <stop offset="0.52" stop-color="#08c8f3"/>
+      <stop offset="1" stop-color="#18e5d7"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8efff"/>
+    </linearGradient>
+    <linearGradient id="lines" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#536f9c"/>
+      <stop offset="1" stop-color="#3c5a88"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="0" fill="url(#bg)"/>
+
+  <!-- Upper navigation arrow -->
+  <path d="M150 476
+           C150 274 314 130 512 130
+           C704 130 842 244 879 410
+           L913 399
+           Q933 393 928 414
+           L865 513
+           Q856 528 841 516
+           L754 443
+           Q737 429 756 422
+           L793 409
+           C759 274 650 194 512 194
+           C351 194 224 307 214 462
+           Z"
+        fill="url(#arrows)"/>
+
+  <!-- Lower navigation arrow -->
+  <path d="M874 548
+           C874 750 710 894 512 894
+           C320 894 182 780 145 614
+           L111 625
+           Q91 631 96 610
+           L159 511
+           Q168 496 183 508
+           L270 581
+           Q287 595 268 602
+           L231 615
+           C265 750 374 830 512 830
+           C673 830 800 717 810 562
+           Z"
+        fill="url(#arrows)"/>
+
+  <!-- Clipboard body -->
+  <path d="M397 312
+           H627
+           C657 312 680 336 680 366
+           V658
+           C680 691 654 717 621 717
+           H403
+           C370 717 344 691 344 658
+           V366
+           C344 336 367 312 397 312Z"
+        fill="url(#paper)"/>
+
+  <!-- Top clip -->
+  <path d="M450 286
+           C450 244 477 218 512 218
+           C547 218 574 244 574 286
+           H620
+           C638 286 652 300 652 318
+           V344
+           C652 363 638 377 620 377
+           H404
+           C386 377 372 363 372 344
+           V318
+           C372 300 386 286 404 286Z"
+        fill="url(#paper)"/>
+  <circle cx="512" cy="291" r="20" fill="#061a45"/>
+
+  <!-- Clipboard content lines -->
+  <rect x="382" y="431" width="260" height="38" rx="19" fill="url(#lines)"/>
+  <rect x="382" y="507" width="260" height="38" rx="19" fill="url(#lines)"/>
+  <rect x="382" y="583" width="198" height="38" rx="19" fill="url(#lines)"/>
+</svg>

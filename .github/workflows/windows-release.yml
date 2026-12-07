@@ -1,0 +1,80 @@
+name: Build ClipCycle for Windows
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore project
+        run: dotnet restore .\src\ClipCycle.csproj
+
+      - name: Publish self-contained Windows application
+        run: >-
+          dotnet publish .\src\ClipCycle.csproj
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output .\artifacts\publish
+          -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true
+          -p:DebugType=None
+          -p:DebugSymbols=false
+
+      - name: Assemble release package
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $publishDir = Join-Path $env:GITHUB_WORKSPACE 'artifacts\publish'
+          $packageDir = Join-Path $env:GITHUB_WORKSPACE 'artifacts\package'
+          $exePath = Join-Path $publishDir 'ClipCycle.exe'
+
+          if (-not (Test-Path -LiteralPath $exePath -PathType Leaf)) {
+            throw "Published executable was not found: $exePath"
+          }
+
+          New-Item -ItemType Directory -Force -Path $packageDir | Out-Null
+          Copy-Item -LiteralPath $exePath -Destination $packageDir
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'README.md') -Destination $packageDir
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'LICENSE') -Destination $packageDir
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'deployment\Install-ClipCycle.bat') -Destination $packageDir
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'deployment\Launch-ClipCycle.bat') -Destination $packageDir
+          Copy-Item -LiteralPath (Join-Path $env:GITHUB_WORKSPACE 'deployment\CreateShortcuts.ps1') -Destination $packageDir
+
+          $zipPath = Join-Path $env:GITHUB_WORKSPACE 'artifacts\ClipCycle-win-x64.zip'
+          Compress-Archive -Path (Join-Path $packageDir '*') -DestinationPath $zipPath -CompressionLevel Optimal -Force
+          Write-Host "Release package created: $zipPath"
+
+      - name: Upload Windows package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClipCycle-win-x64
+          path: .\artifacts\ClipCycle-win-x64.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish GitHub Release for version tags
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: artifacts/ClipCycle-win-x64.zip
